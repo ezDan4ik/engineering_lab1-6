@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Альбоми — Темний Горизонт{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">Дискографія</h1>
+    <p class="page-sub">Всі релізи гурту</p>
+    {% if session.user_id %}
+    <a href="{{ url_for('album_new') }}" class="btn btn-primary" style="margin-top:1.5rem">+ Додати альбом</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if albums %}
+    <div class="albums-grid albums-grid-full">
+      {% for album in albums %}
+      <a href="{{ url_for('album_detail', album_id=album.id) }}" class="album-card">
+        <div class="album-cover">
+          {% if album.cover_url %}
+            <img src="{{ album.cover_url }}" alt="{{ album.title }}" loading="lazy" />
+          {% else %}
+            <div class="album-cover-placeholder">♪</div>
+          {% endif %}
+          <div class="album-overlay"><span class="album-listen">Переглянути →</span></div>
+        </div>
+        <div class="album-info">
+          <h3 class="album-title">{{ album.title }}</h3>
+          <p class="album-meta">{{ album.year }} · {{ album.genre }}</p>
+          <p class="album-desc-short">{{ album.description[:100] }}…</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p>Альбомів ще немає.</p>
+      {% if session.user_id %}
+        <a href="{{ url_for('album_new') }}" class="btn btn-primary">Додати перший альбом</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

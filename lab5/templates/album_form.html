@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} альбом — Темний Горизонт{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">{{ action }} альбом</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <form method="POST" class="band-form">
+      <div class="form-group">
+        <label class="form-label">Назва альбому *</label>
+        <input type="text" name="title" class="form-input" required
+               value="{{ album.title if album else '' }}" placeholder="Наприклад: Темна Сторона Душі" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Рік *</label>
+          <input type="number" name="year" class="form-input" required
+                 min="1900" max="2100"
+                 value="{{ album.year if album else '' }}" placeholder="2024" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Жанр</label>
+          <input type="text" name="genre" class="form-input"
+                 value="{{ album.genre if album else '' }}" placeholder="Alternative Rock" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Опис альбому *</label>
+        <textarea name="description" class="form-input form-textarea" required
+                  placeholder="Розкажіть про цей альбом…">{{ album.description if album else '' }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">URL обкладинки</label>
+        <input type="url" name="cover_url" class="form-input"
+               value="{{ album.cover_url if album else '' }}" placeholder="https://…" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Трек-лист <small>(кожен трек з нового рядка)</small></label>
+        <textarea name="tracklist" class="form-input form-textarea"
+                  placeholder="Трек 1&#10;Трек 2&#10;Трек 3">{{ album.tracklist if album else '' }}</textarea>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('albums') }}" class="btn btn-ghost">Скасувати</a>
+        <button type="submit" class="btn btn-primary">{{ action }}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

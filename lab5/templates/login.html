@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Вхід — Темний Горизонт{% endblock %}
+{% block content %}
+
+<section class="section login-section">
+  <div class="container">
+    <div class="login-box">
+      <div class="login-symbol">◈</div>
+      <h1 class="login-title">Вхід в систему</h1>
+      <p class="login-sub">Тільки для авторизованих адміністраторів</p>
+
+      <form method="POST" class="band-form">
+        <div class="form-group">
+          <label class="form-label">Логін</label>
+          <input type="text" name="username" class="form-input" required autocomplete="username"
+                 placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" name="password" class="form-input" required autocomplete="current-password"
+                 placeholder="••••••••" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" style="width:100%">Увійти</button>
+        </div>
+      </form>
+
+      <p class="login-hint">За замовчуванням: <code>admin</code> / <code>admin123</code></p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

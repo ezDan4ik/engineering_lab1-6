@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}{{ album.title }} — Темний Горизонт{% endblock %}
+{% block content %}
+
+<section class="album-detail-hero" {% if album.cover_url %}style="--cover-url: url('{{ album.cover_url }}')"{% endif %}>
+  <div class="album-detail-bg"></div>
+  <div class="container">
+    <div class="album-detail-header">
+      <div class="album-detail-cover">
+        {% if album.cover_url %}
+          <img src="{{ album.cover_url }}" alt="{{ album.title }}" />
+        {% else %}
+          <div class="album-cover-placeholder large">♪</div>
+        {% endif %}
+      </div>
+      <div class="album-detail-meta">
+        <p class="album-detail-tag">Альбом</p>
+        <h1 class="album-detail-title">{{ album.title }}</h1>
+        <p class="album-detail-sub">{{ album.year }} · {{ album.genre }}</p>
+        {% if session.user_id %}
+        <div class="album-admin-actions">
+          <a href="{{ url_for('album_edit', album_id=album.id) }}" class="btn btn-ghost btn-sm">Редагувати</a>
+          <form method="POST" action="{{ url_for('album_delete', album_id=album.id) }}" onsubmit="return confirm('Видалити цей альбом?')">
+            <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="album-body">
+      <div class="album-desc-block">
+        <h2>Про альбом</h2>
+        <p>{{ album.description }}</p>
+      </div>
+
+      {% set tracks = album.get_tracks() %}
+      {% if tracks %}
+      <div class="tracklist-block">
+        <h2>Трек-лист</h2>
+        <ol class="tracklist">
+          {% for track in tracks %}
+          <li class="track-item">
+            <span class="track-num">{{ loop.index }}</span>
+            <span class="track-name">{{ track }}</span>
+            <span class="track-bar"></span>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="album-nav">
+      <a href="{{ url_for('albums') }}" class="btn btn-ghost">← Всі альбоми</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

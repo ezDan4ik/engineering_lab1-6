@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Темний Горизонт — Офіційний сайт{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">Офіційний сайт гурту</p>
+    <h1 class="hero-title">
+      <span class="hero-line">ТЕМНИЙ</span>
+      <span class="hero-line accent">ГОРИЗОНТ</span>
+    </h1>
+    <p class="hero-sub">Музика з темряви — для тих, хто не боїться глибини</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('albums') }}" class="btn btn-primary">Дискографія</a>
+      <a href="{{ url_for('about') }}" class="btn btn-ghost">Про нас</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-ring ring-1"></div>
+    <div class="hero-ring ring-2"></div>
+    <div class="hero-ring ring-3"></div>
+    <div class="hero-center">◈</div>
+  </div>
+</section>
+
+<!-- LATEST ALBUMS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Останні релізи</h2>
+    <div class="albums-grid">
+      {% for album in albums %}
+      <a href="{{ url_for('album_detail', album_id=album.id) }}" class="album-card">
+        <div class="album-cover">
+          {% if album.cover_url %}
+            <img src="{{ album.cover_url }}" alt="{{ album.title }}" loading="lazy" />
+          {% else %}
+            <div class="album-cover-placeholder">♪</div>
+          {% endif %}
+          <div class="album-overlay">
+            <span class="album-listen">Переглянути →</span>
+          </div>
+        </div>
+        <div class="album-info">
+          <h3 class="album-title">{{ album.title }}</h3>
+          <p class="album-meta">{{ album.year }} · {{ album.genre }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="section-footer">
+      <a href="{{ url_for('albums') }}" class="btn btn-ghost">Всі альбоми →</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="container">
+    <blockquote class="band-quote">
+      <p>«Музика — це мова, якою говорить темрява всередині нас»</p>
+      <cite>— Темний Горизонт</cite>
+    </blockquote>
+  </div>
+</section>
+
+{% endblock %}
